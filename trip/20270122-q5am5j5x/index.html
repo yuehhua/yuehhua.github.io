@@ -137,6 +137,7 @@ li a.link{display:inline-block;padding:6px 0}
 .words .links .btn{margin-top:4px}
 .sub{font-size:1.15rem;margin:22px 0 10px}
 .hint{margin:-6px 0 10px;color:var(--sub);font-size:.85rem}
+a.nophoto{flex-direction:column;text-decoration:none;font-weight:700;color:var(--brand)}
 .nophoto{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:2px dashed var(--line);border-radius:12px;color:var(--sub);margin-bottom:10px}
 </style>
 </head>
@@ -165,7 +166,7 @@ li a.link{display:inline-block;padding:6px 0}
     <div class="warn" id="todo">
       <strong>⚠️ 出發前必須處理</strong>
       <ul>
-        <li><strong>12/22 訂票</strong>：東京站 → 河口湖 14:15 高速巴士。<a class="link" href="https://www.fujikyu-travel.co.jp/free5/bus.html" target="_blank" rel="noopener">預約頁 ↗</a>・<a href="#transport">看去程安排</a>・<a href="#wayfinding">看圖認路</a></li>
+        <li><strong>12/22 訂票</strong>：東京站 → 河口湖 14:15 高速巴士，<strong>建議連寶寶座位一起訂</strong>。<a class="link" href="https://www.fujikyu-travel.co.jp/free5/bus.html" target="_blank" rel="noopener">預約頁 ↗</a>・<a href="#transport">看去程安排</a>・<a href="#wayfinding">看圖認路</a></li>
         <li><strong>租車</strong>：公司未定，取車時間 1/22 16:30。<a href="#rental">比較三家</a></li>
         <li><strong>飯店</strong>：約 17:15 入住，向<a class="link" href="https://www.mifujien.co.jp/" target="_blank" rel="noopener">美富士園 ↗</a>確認晚餐最晚時間。</li>
         <li><strong>冬花火</strong>（原排 1/23）：<a class="link" href="https://fujisan.ne.jp/news/6173/" target="_blank" rel="noopener">查公告 ↗</a>是否舉行。<br><a href="#links">全部重要連結</a></li>
@@ -190,7 +191,7 @@ li a.link{display:inline-block;padding:6px 0}
     <h2>住宿</h2>
     <div class="grid">
       <article class="card">
-        <div data-photos="lake-0,oishi-1" data-note="河口湖風景（非飯店照片）"></div>
+        <a class="nophoto" href="https://www.mifujien.co.jp/" target="_blank" rel="noopener">📷 官網看住宿照片 ↗<br><small>沒有可公開轉載的住宿照片</small></a>
         <span class="tag">1/22 – 1/25・3 晚</span>
         <h3>Hotel 美冨士園</h3>
         <dl><dt>入住</dt><dd>1/22（五）15:00 後</dd><dt>退房</dt><dd>1/25（一）10:00 前</dd><dt>地址</dt><dd>山梨縣南都留郡富士河口湖町淺川 207</dd><dt>停車</dt><dd>免費平面停車場</dd></dl>
@@ -198,7 +199,7 @@ li a.link{display:inline-block;padding:6px 0}
         <a class="btn" data-map="Hotel Mifujien Kawaguchiko">🗺️ 導航</a>
       </article>
       <article class="card">
-        <div data-photos="whcs-5,shiraito-3" data-note="富士宮風景（非住宿照片）"></div>
+        <a class="nophoto" href="https://travel.rakuten.co.jp/HOTEL/179027/179027.html" target="_blank" rel="noopener">📷 樂天旅遊看住宿照片 ↗<br><small>沒有可公開轉載的住宿照片</small></a>
         <span class="tag">1/25 – 1/26・1 晚</span>
         <h3>Rakuten STAY HOUSE x WILL STYLE-富士宮</h3>
         <dl><dt>入住</dt><dd>1/25（一）15:00 後</dd><dt>退房</dt><dd><strong>1/26（二）10:00 準時</strong></dd><dt>方式</dt><dd>無人自助（平板核對＋密碼鎖）</dd><dt>停車</dt><dd>門口專屬免費車位</dd></dl>
@@ -207,7 +208,7 @@ li a.link{display:inline-block;padding:6px 0}
         <a class="btn" data-map="Rakuten STAY HOUSE x WILL STYLE Fujinomiya">🗺️ 導航</a>
       </article>
       <article class="card">
-        <div data-photos="ueno-2,ueno-3" data-note="上野阿美橫丁（非飯店照片）"></div>
+        <a class="nophoto" href="https://tabist.co.jp/en/h/N13HHSU" target="_blank" rel="noopener">📷 Tabist 看住宿照片 ↗<br><small>沒有可公開轉載的住宿照片</small></a>
         <span class="tag">1/26 – 1/27・1 晚・✅ 已確認</span>
         <h3>Tabist HOTEL UENO 39</h3>
         <dl><dt>房型</dt><dd>1 × Twin 雙床房（2 大 1 兒童）</dd><dt>入住</dt><dd>1/26 15:00</dd><dt>退房</dt><dd>1/27 10:00</dd><dt>地址</dt><dd>東京都台東區上野 6-8-11</dd><dt>車站</dt><dd>JR 上野站步行 2 分、京成上野站步行 5 分</dd></dl>
@@ -320,7 +321,9 @@ li a.link{display:inline-block;padding:6px 0}
         <tr><td><strong>16:10</strong></td><td>抵達河口湖站</td></tr>
         <tr><td>16:30</td><td>取車，約 17:15 入住</td></tr>
       </table></div>
-      <p><strong>2 位大人約 7,500 圓</strong>（機場巴士 1,500＋高速巴士網路票 2,250，每人）。寶寶坐腿上，高速巴士免費；機場巴士幼兒票價請現場確認。</p>
+      <p><strong>2 位大人約 7,500 圓</strong>（機場巴士 1,500＋高速巴士網路票 2,250，每人）。機場巴士幼兒票價請現場確認。</p>
+      <div class="warn">👶 <strong>建議幫寶寶訂一個座位（小兒票 1,130 圓，合計約 8,630 圓）。</strong>富士急規定：未就學兒童不佔位免費，但<strong>客滿時不佔位的兒童不能上車</strong>。</div>
+      <p><a href="#shinjuku">備案：經新宿 ↓</a></p>
       <h3>延誤備案</h3>
       <div class="scroll"><table>
         <tr><th>鐵鋼大樓發車</th><th>抵河口湖</th><th>預約截止（當天）</th><th>取車</th></tr>
@@ -332,6 +335,20 @@ li a.link{display:inline-block;padding:6px 0}
       <div class="warn">班機延誤時，<strong>在截止時間前</strong>上網改訂。高速巴士於 <strong>12/22</strong> 開放預約；時刻為 2026/12/08 查得，尚無 1/22 專屬公告，訂票時請再確認。改票與取消規定請看預約頁。</div>
       <a class="btn ghost" href="https://www.fujikyu-travel.co.jp/free5/bus.html" target="_blank" rel="noopener">預約高速巴士 ↗</a><a class="btn ghost" href="https://www.fujikyu-travel.co.jp/free5/timetablehighway_tokyo.html" target="_blank" rel="noopener">高速巴士時刻表 ↗</a><a class="btn ghost" href="https://tyo-nrt.com/timetable/to-tokyo/terminal2-19" target="_blank" rel="noopener">機場巴士時刻表 ↗</a>
       <p><a href="#rental">租車公司比較 ↓</a></p>
+    </article>
+
+    <article class="card" id="shinjuku">
+      <h3>備案：經新宿到河口湖</h3>
+      <div class="scroll"><table>
+        <tr><th>成田特快（T2 → 新宿）</th><th>接高速巴士</th><th>抵河口湖</th></tr>
+        <tr><td>11:48 → 13:11</td><td>14:05</td><td><strong>15:50</strong></td></tr>
+        <tr><td>12:23 → 13:41</td><td>14:45</td><td>16:20</td></tr>
+        <tr><td>12:49 → 14:11</td><td>14:45</td><td>16:20</td></tr>
+      </table></div>
+      <p>2 位大人約 11,060 圓（成田特快每人 3,330＋巴士 2,200），寶寶巴士座位另加 1,100 圓。比東京站方案多約 3,560 圓。</p>
+      <p>在新宿站走「新南改札」上樓到バスタ新宿 4 樓，帶推車與行李估 25–30 分鐘。</p>
+      <div class="warn">12/22 起可預訂。時刻為 2026/12/08 查得，出發前請再確認。推車電梯動線未查證，轉乘時間是估計值。</div>
+      <a class="btn ghost" href="https://timetables.jreast.co.jp/2612/timetable/tt0611/0611040.html" target="_blank" rel="noopener">成田特快時刻表 ↗</a><a class="btn ghost" href="https://www.fujikyu-travel.co.jp/free5/timetablehighway_shinjuku2.html" target="_blank" rel="noopener">新宿巴士時刻表 ↗</a><a class="btn ghost" href="https://media.jreast.co.jp/articles/81" target="_blank" rel="noopener">新宿站轉乘圖解 ↗</a>
     </article>
 
     <article class="card" id="rental">
@@ -370,7 +387,7 @@ li a.link{display:inline-block;padding:6px 0}
   <section id="links" class="wrap">
     <h2>重要連結</h2>
     <div class="grid">
-      <div class="card"><h3>去程 1/22</h3><ul><li><a class="link" href="https://www.fujikyu-travel.co.jp/free5/bus.html" target="_blank" rel="noopener">高速巴士線上預約（12/22 開放；含取消規定） ↗</a></li><li><a class="link" href="https://www.fujikyu-travel.co.jp/free5/timetablehighway_tokyo.html" target="_blank" rel="noopener">東京站 → 河口湖時刻表 ↗</a></li><li><a class="link" href="https://tyo-nrt.com/timetable/to-tokyo/terminal2-19" target="_blank" rel="noopener">成田 T2 → 東京站機場巴士時刻表 ↗</a></li><li><a class="link" href="https://tyo-nrt.com/busstop/terminal2" target="_blank" rel="noopener">成田 T2 機場巴士乘車處 ↗</a></li><li><a class="link" href="https://www.fujikyu-travel.co.jp/free5/timetablehighway_shinjuku2.html" target="_blank" rel="noopener">備案：新宿 → 河口湖時刻表 ↗</a></li><li><a class="link" href="https://www.keiseibus.co.jp/express-bus/90126-2/" target="_blank" rel="noopener">參考：成田直達河口湖（時間趕不上） ↗</a></li></ul></div>
+      <div class="card"><h3>去程 1/22</h3><ul><li><a class="link" href="https://www.fujikyu-travel.co.jp/free5/bus.html" target="_blank" rel="noopener">高速巴士線上預約（12/22 開放；含取消規定） ↗</a></li><li><a class="link" href="https://www.fujikyu-travel.co.jp/free5/timetablehighway_tokyo.html" target="_blank" rel="noopener">東京站 → 河口湖時刻表 ↗</a></li><li><a class="link" href="https://tyo-nrt.com/timetable/to-tokyo/terminal2-19" target="_blank" rel="noopener">成田 T2 → 東京站機場巴士時刻表 ↗</a></li><li><a class="link" href="https://tyo-nrt.com/busstop/terminal2" target="_blank" rel="noopener">成田 T2 機場巴士乘車處 ↗</a></li><li><a class="link" href="https://timetables.jreast.co.jp/2612/timetable/tt0611/0611040.html" target="_blank" rel="noopener">備案：成田特快時刻表 ↗</a></li><li><a class="link" href="https://www.fujikyu-travel.co.jp/free5/timetablehighway_shinjuku2.html" target="_blank" rel="noopener">備案：新宿 → 河口湖時刻表 ↗</a></li><li><a class="link" href="https://www.keiseibus.co.jp/express-bus/90126-2/" target="_blank" rel="noopener">參考：成田直達河口湖（時間趕不上） ↗</a></li></ul></div>
       <div class="card"><h3>租車（河口湖）</h3><ul><li><a class="link" href="https://rent.toyota.co.jp/shop/detail.aspx?rCode=63901&amp;eCode=005" target="_blank" rel="noopener">Toyota 富士河口湖店 ↗</a></li><li><a class="link" href="https://store.nipponrentacar.co.jp/b/nrs/info/513207/" target="_blank" rel="noopener">Nippon 富士山河口湖營業所 ↗</a></li><li><a class="link" href="https://www.budgetrentacar.co.jp/sp/shop/yamanashi/0652/" target="_blank" rel="noopener">Budget 河口湖駅前店 ↗</a></li></ul></div>
       <div class="card"><h3>航班・鐵道・住宿</h3><ul><li><a class="link" href="https://www.tigerairtw.com/" target="_blank" rel="noopener">台灣虎航 ↗</a></li><li><a class="link" href="https://global.jr-central.co.jp/en/" target="_blank" rel="noopener">JR 東海（新幹線） ↗</a></li><li><a class="link" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/" target="_blank" rel="noopener">京成 Skyliner ↗</a></li><li><a class="link" href="https://www.mifujien.co.jp/" target="_blank" rel="noopener">Hotel 美富士園（確認晚餐時間） ↗</a></li></ul></div>
       <div class="card"><h3>出發前查公告</h3><ul><li><a class="link" href="https://fujisan.ne.jp/news/6173/" target="_blank" rel="noopener">河口湖冬花火 ↗</a></li><li><a class="link" href="https://www.asamajinja.or.jp/" target="_blank" rel="noopener">河口淺間神社（天空鳥居） ↗</a></li><li><a class="link" href="https://mtfuji-whc.jp/" target="_blank" rel="noopener">靜岡縣富士山世界遺產中心 ↗</a></li></ul></div>
@@ -454,10 +471,10 @@ const DATA = {
      "shortDesc": "14:15 鐵鋼大樓發車 → 16:10 抵達，需預約",
      "bestTime": "12/22 起開放預約",
      "story": "注意車頭顯示「山中湖旭日丘」行，會停河口湖站，請在河口湖站下車。在日本橋口下車後，到旁邊的鐵鋼大樓（鉄鋼ビル）南館 1 樓搭車；同班車 14:10 也停八重洲南口。大人網路票 2,250 圓，對號座。",
-     "babyTip": "未就學兒童坐腿上免費；若要單獨佔位需付小兒票。",
+     "babyTip": "建議幫寶寶訂座位（小兒票 1,130 圓）：不佔位雖免費，但客滿時不能上車。",
      "parking": "備案：15:15 班次 17:17 抵達；16:15 班次 18:17 抵達",
      "mapQuery": "鉄鋼ビルディング 東京駅八重洲北口 高速バス",
-     "warn": "時刻依 2026/12 查得的時刻表，訂票時請確認 1/22 實際班次。",
+     "warn": "時刻依 2026/12 查得的時刻表，訂票時請確認 1/22 實際班次。經新宿的備案見「交通」段落。",
      "sort": "14:15",
      "links": [
       [
@@ -1399,7 +1416,7 @@ const DATA = {
    "items": [
     {
      "id": "chk-9",
-     "text": "東京站 → 河口湖高速巴士 14:15（12/22 開放預約）"
+     "text": "東京站 → 河口湖高速巴士 14:15（12/22 開放預約，含寶寶座位）"
     },
     {
      "id": "chk-10",
