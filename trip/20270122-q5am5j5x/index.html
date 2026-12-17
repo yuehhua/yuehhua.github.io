@@ -139,6 +139,10 @@ li a.link{display:inline-block;padding:6px 0}
 .hint{margin:-6px 0 10px;color:var(--sub);font-size:.85rem}
 a.nophoto{flex-direction:column;text-decoration:none;font-weight:700;color:var(--brand)}
 .nophoto{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:2px dashed var(--line);border-radius:12px;color:var(--sub);margin-bottom:10px}
+.mealday{scroll-margin-top:64px;margin-bottom:28px}
+.mealday h4{margin:20px 0 8px}
+.shopfig{margin:0 0 10px}
+.shopfig figcaption{font-size:.72rem;color:var(--sub);margin-top:4px}
 </style>
 </head>
 <body>
@@ -157,7 +161,7 @@ a.nophoto{flex-direction:column;text-decoration:none;font-weight:700;color:var(-
 </header>
 
 <nav aria-label="頁面段落">
-  <a href="#schedule">🗓️ 行程</a><a href="#spots">🍜 景點</a><a href="#stays">🏨 住宿</a><a href="#transport">🚗 交通</a><a href="#list">✅ 清單 <span id="badge"></span></a>
+  <a href="#schedule">🗓️ 行程</a><a href="#meals">🍽️ 三餐</a><a href="#spots">🏞️ 景點</a><a href="#stays">🏨 住宿</a><a href="#transport">🚗 交通</a><a href="#list">✅ 清單 <span id="badge"></span></a>
 </nav>
 
 <main>
@@ -180,6 +184,12 @@ a.nophoto{flex-direction:column;text-decoration:none;font-weight:700;color:var(-
     <div id="steps"></div>
   </section>
   <aside id="rail" aria-label="時間軸"><div class="daynav" id="daynav"></div><div id="track"></div></aside>
+
+  <section id="meals" class="wrap">
+    <h2>三餐</h2>
+    <p style="color:var(--sub)">每餐一個主選、一個備案。店家照片直接從店家官網或其ぐるなび頁面載入，離線時不會顯示。營業時間查自網路（2026-12-16），出發前再確認。</p>
+    <div id="mealList"></div>
+  </section>
 
   <section id="spots" class="wrap">
     <h2>景點與美食</h2>
@@ -527,14 +537,37 @@ const DATA = {
      "note": ""
     },
     {
+     "id": "d1-n3a",
+     "time": "16:50",
+     "category": "外帶點心",
+     "title": "富士山ぷりん（取車後外帶）",
+     "jpTitle": "富士山ぷりん",
+     "shortDesc": "河口湖駅步行 5 分的外帶布丁專賣店，富士山造型、奶香濃",
+     "bestTime": "16:50 – 17:05（營業到 18:00，賣完即關）",
+     "story": "取完車、去飯店前順路買。店在食パン専門店 FUJISAN SHOKUPAN 隔壁，只賣外帶。買布丁就好；影片實測同店的蜂蜜蛋糕偏濕，不推薦。",
+     "babyTip": "布丁含糖，給寶寶只舀一小口，或留給大人。1 歲前後的飲食限制先問醫師或營養師。",
+     "parking": "店前約 4 格停車位，也可以車停取車處、步行約 5 分。",
+     "warn": "週四公休（1/22 是週五，有開）；營業時間為 2023 年資料，出發前看官網；下午可能賣完。",
+     "mapQuery": "富士山ぷりん 河口湖",
+     "sort": "16:50",
+     "links": [
+      [
+       "官網",
+       "https://fujisan-purin.com/"
+      ]
+     ],
+     "photos": [],
+     "note": ""
+    },
+    {
      "id": "d1-n4",
      "time": "17:15",
      "category": "溫泉住宿",
-     "title": "入住 Hotel 美冨士園・溫泉與晚餐",
+     "title": "入住 Hotel 美冨士園・溫泉",
      "jpTitle": "ホテル美冨士園（河口湖畔）",
      "shortDesc": "連住三晚的北麓基地",
      "bestTime": "約 17:15 入住（晚餐時段請先向飯店確認）",
-     "story": "取車後開車約 10 分鐘到河口湖東岸的 Hotel 美冨士園。抵達時天色已暗，先安頓寶寶、泡溫泉吃晚餐，湖景留到隔天早上。",
+     "story": "取車後開車約 10 分鐘到河口湖東岸的 Hotel 美冨士園。抵達時天色已暗，先安頓寶寶、泡溫泉，湖景留到隔天早上。晚餐見「三餐」Day 1（訂房若含晚餐就在飯店吃）。",
      "babyTip": "一月入夜後氣溫約 0°C 上下，下車前先幫寶寶穿好保暖衣物。",
      "parking": "飯店附設免費平面停車場（車位充足，可直接停在門口附近卸行李）。",
      "mapQuery": "Hotel Mifujien Kawaguchiko",
@@ -650,6 +683,29 @@ const DATA = {
      "note": "料理示意"
     },
     {
+     "id": "d2-n4a",
+     "time": "14:15",
+     "category": "雨天備案",
+     "title": "Rostery Cafe 僕の珈琲（雨天／歇腳備案）",
+     "jpTitle": "僕の珈琲",
+     "shortDesc": "住宅區老屋烘焙咖啡廳，聞豆香選豆、手沖咖啡",
+     "bestTime": "14:15 – 15:15（可略過，直接去下吉田）",
+     "story": "午餐後想進室內喝咖啡，或天氣不好看不到山時用。影片提到可以挑豆、炭火烘豆與手沖體驗，老闆對台灣客人親切。",
+     "babyTip": "帶 1 歲寶寶的話，烘豆體驗多半只能大人輪流做；店內空間與有無兒童座位沒查到，進門先看座位。",
+     "parking": "有停車場（資料寫約 14 格）。",
+     "warn": "週一、週二公休（1/23 週六、1/24 週日有開）；時間資料不一，11:00–19:00 較新，冬季可能變動，出發前電話確認。從北本店過去的車程沒查，離河口湖駅車程約 10 分。",
+     "mapQuery": "僕の珈琲 河口湖 小立",
+     "sort": "14:15",
+     "links": [
+      [
+       "店家資料",
+       "https://www.porta-y.jp/gourmet/148652"
+      ]
+     ],
+     "photos": [],
+     "note": ""
+    },
+    {
      "id": "d2-n5",
      "time": "15:00",
      "category": "復古街景",
@@ -699,7 +755,7 @@ const DATA = {
   {
    "day": 3,
    "date": "01/24 (日)",
-   "theme": "忍野八海晨景 → 富士山站金鳥居 → 山中湖順光賞天鵝",
+   "theme": "忍野八海晨景 → 富士山站金鳥居 → 全景台 → 山中湖畔賞天鵝",
    "base": "Hotel 美冨士園（連住第3晚）",
    "nodes": [
     {
@@ -744,18 +800,58 @@ const DATA = {
      "note": ""
     },
     {
-     "id": "d3-n3",
+     "id": "d3-n2a",
+     "time": "13:45",
+     "category": "俯瞰絕景",
+     "title": "山中湖 明神山全景台",
+     "jpTitle": "パノラマ台",
+     "shortDesc": "免爬山，從縣道 730 號旁俯瞰整座山中湖與冠雪富士山",
+     "bestTime": "13:45 – 14:20",
+     "story": "開車沿縣道 730 號上到觀景點，下車就能同時看到山中湖全景與冠雪富士山。",
+     "warn": "1 月山路可能結冰或管制，出發前查路況；路面有冰雪就跳過這站，直接去平野之濱。",
+     "babyTip": "觀景點就在公路旁，有來車。全程抱著或用背巾，下車從遠離車道那側抱寶寶出來。海拔約 1,000 公尺，比湖邊更冷。",
+     "parking": "路邊觀景停車格，車位有限（數量與冬季可否停車出發前查證），注意往來車輛，勿停在車道上。",
+     "mapQuery": "山中湖 パノラマ台",
+     "sort": "13:45",
+     "links": [],
+     "photos": [
+      "panorama-0",
+      "panorama-1"
+     ],
+     "note": ""
+    },
+    {
+     "id": "d3-n2b",
      "time": "14:30",
+     "category": "湖畔散步",
+     "title": "山中湖 平野之濱",
+     "jpTitle": "山中湖 平野の浜",
+     "shortDesc": "湖東端開闊砂礫岸，淺灘看天鵝、隔湖看富士山",
+     "bestTime": "14:30 – 15:20",
+     "story": "從全景台下山到湖東端的平野，湖岸開闊、水淺，常有天鵝聚集，可以隔著整座湖看富士山。",
+     "babyTip": "砂礫地面不好推車，建議改用背巾抱寶寶或牽手散步。水淺也要全程顧著，冬季湖水極冷。",
+     "parking": "湖畔停車位置與是否收費，出發前查證。",
+     "mapQuery": "山中湖 平野の浜",
+     "sort": "14:30",
+     "links": [],
+     "photos": [
+      "hirano-0"
+     ],
+     "note": "攝於山中湖平野一帶，未確認是平野之濱本身"
+    },
+    {
+     "id": "d3-n3",
+     "time": "15:30",
      "category": "親子絕景",
-     "title": "山中湖 白鳥之濱（下午完全順光賞天鵝）",
+     "title": "山中湖 白鳥之濱（傍晚賞天鵝與夕照）",
      "jpTitle": "山中湖 白鳥浜・長池親水公園",
      "shortDesc": "午後順光金黃富士山，近距離看成群野生天鵝悠游",
-     "bestTime": "14:30 – 16:30（下午太陽在西南方，拍攝天鵝與富士山完全順光）",
-     "story": "距離富士山最近的山中湖，下午兩點半過後光線完美順光！沿著長池親水公園到白鳥之濱的平緩木棧道散步，岸邊聚集許多優雅的野生白天鵝，背景就是無遮蔽的巨大雪山與金黃夕照。",
+     "bestTime": "15:30 – 16:30（傍晚賞天鵝與金色富士山夕照）",
+     "story": "距離富士山最近的山中湖，傍晚接著來看金色的光線。沿著長池親水公園到白鳥之濱的平緩木棧道散步，岸邊聚集許多優雅的野生白天鵝，背景就是無遮蔽的巨大雪山與金黃夕照。",
      "babyTip": "木棧道非常平坦好推嬰兒車，近距離看到大天鵝會讓 1 歲寶寶非常興奮；湖風較冷請注意頭部保暖。",
      "parking": "長池親水公園免費停車場或白鳥濱周邊免費停車區。",
      "mapQuery": "Shiratori-hama Yamanakako",
-     "sort": "14:30",
+     "sort": "15:30",
      "links": [],
      "photos": [
       "yamanaka-1",
@@ -802,7 +898,7 @@ const DATA = {
      "title": "朝霧高原道之驛（休息站與鮮乳霜淇淋）",
      "jpTitle": "道の駅 朝霧高原",
      "shortDesc": "草原正對巨大西麓富士山，必吃濃郁朝霧鮮乳霜淇淋",
-     "bestTime": "10:55 – 11:45（逛市集、換尿布、先吃點熱食）",
+     "bestTime": "10:55 – 11:45（午餐、逛市集、換尿布）",
      "story": "進入靜岡縣境界的朝霧高原，視野瞬間開闊無比，巨大的富士山彷彿就在眼前拔地而起！休息站內使用當地牧場生乳製作的霜淇淋與鮮奶布丁濃醇香甜，還有熱騰騰的高原豬肉料理可享用午餐。",
      "babyTip": "休息站設有寬敞室內用餐區與無障礙廁所，適合讓寶寶下車伸展活動筋骨。",
      "parking": "道之驛附設大型免費停車場。",
@@ -819,12 +915,12 @@ const DATA = {
     {
      "id": "d4-n2a",
      "time": "11:55",
-     "category": "牧場午餐",
-     "title": "馬飼野牧場（午餐＋看羊群小馬）",
+     "category": "午餐備案",
+     "title": "馬飼野牧場（看羊群小馬・午餐備案）",
      "jpTitle": "まかいの牧場",
-     "shortDesc": "牧場景觀餐廳吃午餐，推車在草地看羊群、小馬與富士山",
+     "shortDesc": "推車在草地看羊群、小馬與富士山；道之驛沒吃飽可在景觀餐廳吃",
      "bestTime": "11:55 – 13:15",
-     "story": "從道之驛開車約 10 分鐘。牧場內的景觀餐廳使用朝霧高原乳製品與當地食材，飯後在草地看羊群、小馬，推車走主步道與富士山合影。",
+     "story": "從道之驛開車約 10 分鐘。牧場內的景觀餐廳使用朝霧高原乳製品與當地食材，可以在草地看羊群、小馬，推車走主步道與富士山合影。",
      "babyTip": "朝霧高原海拔約 600–800 公尺，體感比河口湖和富士宮市區冷。下車前先蓋好推車防風罩、幫寶寶戴毛帽。",
      "parking": "牧場附設停車場。入園要買門票，票價與冬季開放時間出發前請看官網確認（我沒有查證）。",
      "mapQuery": "Makaino Farm",
@@ -1049,11 +1145,11 @@ const DATA = {
      "id": "d6-n1",
      "time": "08:00",
      "category": "從容退房",
-     "title": "飯店早餐 ＆ 最後行李確認",
+     "title": "早餐 ＆ 最後行李確認",
      "jpTitle": "ホテル朝食 ＆ チェックアウト",
      "shortDesc": "睡飽享用早餐、整理媽媽包與隨身證件，準時退房",
      "bestTime": "08:00 – 08:55",
-     "story": "因為昨晚已經住在緊鄰京成上野站的飯店，今天完全沒有趕山路或塞車壓力！全家睡飽吃完早餐後，清點護照、手機、行動電源與伴手禮即可從容出發。",
+     "story": "因為昨晚已經住在緊鄰京成上野站的飯店，今天完全沒有趕山路或塞車壓力！全家睡飽吃完早餐（店家見「三餐」Day 6）後，清點護照、手機、行動電源與伴手禮即可從容出發。",
      "babyTip": "隨身媽媽包準備好兩片尿布、濕紙巾、保溫瓶溫水與小零食，方便過安檢與候機時使用。",
      "parking": "Tabist HOTEL UENO 39 退房時間為 10:00 前。",
      "mapQuery": "Tabist HOTEL UENO 39",
@@ -1133,6 +1229,296 @@ const DATA = {
    "cover": "home-2"
   }
  ],
+ "meals": [
+ {
+  "day": 1,
+  "slot": "午餐",
+  "time": "約 13:00・東京站轉乘空檔",
+  "main": {
+   "name": "東京站 駅弁（八重洲地下街一帶）",
+   "food": "駅弁、飯糰、香蕉、鮮奶；挑有白飯與玉子燒的便當方便分寶寶",
+   "q": "東京駅 八重洲地下街 駅弁",
+   "parking": "",
+   "url": "",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "成田 T2 便利商店／麵包店",
+   "food": "上機場巴士前先買飯糰、三明治、香蕉、鮮奶",
+   "q": "成田空港 第2ターミナル コンビニ",
+   "parking": "",
+   "url": "",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "在東京站轉乘的空檔買來吃。車上能否飲食請依車內規定。"
+ },
+ {
+  "day": 1,
+  "slot": "晚餐",
+  "time": "約 18:00・河口湖船津",
+  "main": {
+   "name": "ほうとう不動 東恋路店",
+   "food": "不動餺飥（南瓜、白菜、寬麵）；麵和南瓜剪碎、放涼再給寶寶。白色雲朵造型建築，座位多",
+   "q": "ほうとう不動 東恋路店",
+   "parking": "約 70–100 格停車場；多數資料寫 11:00–20:00，平日傍晚先打 0555-72-8511 確認幾點關門",
+   "url": "https://www.porta-y.jp/gourmet/65951",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "Ogino 河口湖店",
+   "food": "握壽司、烤雞串、山梨草莓、鮮奶，買回美富士園房間吃（訂房若含晚餐就在飯店吃）",
+   "q": "オギノ 河口湖店",
+   "parking": "大型免費停車場",
+   "url": "https://www.ogino.co.jp/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "先向美富士園確認訂房是否含晚餐、最晚幾點開飯。注意 Day 2 午餐也是不動餺飥，兩天會吃到同一種料理。"
+ },
+ {
+  "day": 2,
+  "slot": "午餐",
+  "time": "13:00・避開尖峰",
+  "main": {
+   "name": "ほうとう不動 河口湖北本店",
+   "food": "不動餺飥（南瓜、白菜、寬麵）；麵和南瓜剪碎、放涼再給寶寶",
+   "q": "ほうとう不動 河口湖北本店",
+   "parking": "免費平面停車場",
+   "url": "http://www.houtou-fudou.jp/",
+   "img": "photos/hoto-1.jpg",
+   "cap": "餺飥示意照（Wikimedia Commons，非店家照片）"
+  },
+  "backup": {
+   "name": "ほうとう不動 東恋路店",
+   "food": "同樣的不動餺飥，白色雲朵造型建築、座位多",
+   "q": "ほうとう不動 東恋路店",
+   "parking": "大型停車場",
+   "url": "http://www.houtou-fudou.jp/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": ""
+ },
+ {
+  "day": 2,
+  "slot": "晚餐",
+  "time": "18:00・20:00 花火前",
+  "main": {
+   "name": "YAKINIKU 竜ヶ丘",
+   "food": "甲州牛、和牛五花、牛舌、海帶蛋花湯；給寶寶的肉要全熟剪碎，生熟分開夾",
+   "q": "YAKINIKU竜ヶ丘",
+   "parking": "免費停車場（共用）",
+   "url": "https://www.yakitatsu.jp/",
+   "img": "https://rimage.gnst.jp/rest/img/85av06ht0000/s_0n5j.jpg",
+   "cap": "ぐるなび店家頁"
+  },
+  "backup": {
+   "name": "Ogino 河口湖店",
+   "food": "握壽司、烤雞串、山梨草莓、鮮奶，回房配湖景",
+   "q": "オギノ 河口湖店",
+   "parking": "大型免費停車場",
+   "url": "https://www.ogino.co.jp/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": ""
+ },
+ {
+  "day": 3,
+  "slot": "午餐",
+  "time": "12:15・往全景台順路",
+  "main": {
+   "name": "湖麺屋 Reel Cafe",
+   "food": "雞白湯或醬油拉麵、低溫叉燒、戚風蛋糕",
+   "q": "湖麺屋 リールカフェ",
+   "parking": "專用免費停車場",
+   "url": "https://r.gnavi.co.jp/ek1vsfa20000/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "小作 山中湖店",
+   "food": "炸公魚（ワカサギフライ）、親子丼；有榻榻米座位",
+   "q": "小作 山中湖店",
+   "parking": "大型免費停車場",
+   "url": "https://www.kosaku.co.jp/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "週四公休（也有資料寫週一），週日有開；冬季時間查不到，前一天打電話 0555-20-2800。可能要排隊，13:45 要到全景台。"
+ },
+ {
+  "day": 3,
+  "slot": "晚餐",
+  "time": "18:00・回河口湖",
+  "main": {
+   "name": "MaxValu 富士河口湖店",
+   "food": "熟食便當、關東煮、優格；早點回房整理退房行李",
+   "q": "マックスバリュ 富士河口湖店",
+   "parking": "免費平面停車場，7:00–23:30",
+   "url": "https://www.mv-tokai.co.jp/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "Gusto 河口湖店",
+   "food": "家庭餐廳，有兒童餐，想吃熱的可選",
+   "q": "ガスト 河口湖店",
+   "parking": "大型停車場",
+   "url": "https://www.skylark.co.jp/gusto/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": ""
+ },
+ {
+  "day": 4,
+  "slot": "午餐",
+  "time": "約 11:00・朝霧高原",
+  "main": {
+   "name": "道の駅 朝霧高原 食堂",
+   "food": "朝霧豬肉丼／定食、烏龍麵、鮮乳霜淇淋",
+   "q": "道の駅 朝霧高原",
+   "parking": "大型免費停車場；食堂約 9:00–17:00（LO 16:00）",
+   "url": "https://www.asagiri-kogen.com/",
+   "img": "https://www.at-ml.jp/mng/wpimg/73417/73417_topImg.jpg",
+   "cap": "道之驛官網"
+  },
+  "backup": {
+   "name": "馬飼野牧場 農場レストラン",
+   "food": "牧場料理、咖哩飯、乳製品",
+   "q": "まかいの牧場",
+   "parking": "需買牧場門票；餐廳 11:00–15:00（LO 14:30）",
+   "url": "https://www.makaino.com/introduction/meal/",
+   "img": "https://www.makaino.com/wp/wp-content/themes/makaino/images/home/slide_eat.jpg",
+   "cap": "馬飼野牧場官網"
+  },
+  "warn": "馬飼野冬季週三、週四公休並有不定休；1/25 是週一，出發前看官網營業日曆。"
+ },
+ {
+  "day": 4,
+  "slot": "晚餐",
+  "time": "18:00・富士宮別墅",
+  "main": {
+   "name": "MaxValu 富士宮若宮店 → 別墅自煮",
+   "food": "靜岡和牛、紅臉頰草莓、富士宮炒麵組、鮮乳",
+   "q": "マックスバリュ 富士宮若宮店",
+   "parking": "24 小時，停車 129 格",
+   "url": "https://www.mv-tokai.co.jp/store/14204/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "炭焼きレストラン さわやか 富士鷹岡店",
+   "food": "げんこつ漢堡排；17:30 左右去候位",
+   "q": "さわやか 富士鷹岡店",
+   "parking": "大型免費停車場；10:30–22:00，週四公休",
+   "url": "https://www.genkotsu-hb.com/shop/detail/224",
+   "img": "https://genkotsu-hb.com/images/common/ogp-img.jpg",
+   "cap": "さわやか官網"
+  },
+  "warn": "漢堡排預設中心偏生，絞肉沒全熟不要給 1 歲寶寶，點餐時確認可做全熟。兒童餐與副食品未查證。"
+ },
+ {
+  "day": 5,
+  "slot": "午餐",
+  "time": "11:30・三島",
+  "main": {
+   "name": "うなぎ 桜家",
+   "food": "鰻魚飯；給寶寶以白飯為主，魚肉逐口檢查細刺、少醬",
+   "q": "うなぎ 桜家",
+   "parking": "合作／付費停車場；11:00–20:00",
+   "url": "https://sakura-ya.net/",
+   "img": "https://www.sakura-ya.net/assets/img/common/ogp.jpg",
+   "cap": "桜家官網"
+  },
+  "backup": {
+   "name": "元祖 うなよし",
+   "food": "同樣是三島湧泉鰻魚，座位較多",
+   "q": "元祖うなよし 三島",
+   "parking": "店家停車場；週四公休",
+   "url": "http://www.unayoshi.co.jp/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "桜家週三公休，而且有資料寫「每月一次週二、三連休」。1/26 是週二，務必先打 055-975-4520 確認。"
+ },
+ {
+  "day": 5,
+  "slot": "晚餐",
+  "time": "19:00・上野步行",
+  "main": {
+   "name": "一頭牛焼肉 房家 上野六丁目店",
+   "food": "A5 和牛拼盤、盛岡冷麵；給寶寶的肉要全熟剪碎",
+   "q": "房家 上野六丁目",
+   "parking": "步行約 2 分；建議先訂位",
+   "url": "https://www.bou-ya.com/shop_category/ueno",
+   "img": "https://www.bou-ya.com/wp/wp-content/uploads/2019/04/A4_lunch_ueno-397x304.jpg",
+   "cap": "房家官網（圖為午間菜單）"
+  },
+  "backup": {
+   "name": "金沢まいもん寿司 上野",
+   "food": "玉子燒、茶碗蒸、烏龍麵、熟食握壽司（寶寶不吃生魚）",
+   "q": "金沢まいもん寿司 上野",
+   "parking": "PARCO_ya 6F，步行約 4 分；11:00–22:00（LO 21:30）",
+   "url": "https://www.maimon-susi.com/shop/ueno/",
+   "img": "https://www.maimon-susi.com/cms/wp/wp-content/uploads/2018/02/ueno.jpg",
+   "cap": "まいもん寿司官網"
+  },
+  "warn": ""
+ },
+ {
+  "day": 6,
+  "slot": "早餐",
+  "time": "08:00・退房前",
+  "main": {
+   "name": "コメダ珈琲店 上野広小路店",
+   "food": "厚片吐司、水煮蛋（全熟）、熱牛奶",
+   "q": "コメダ珈琲店 上野広小路店",
+   "parking": "7:00–23:00，早餐時段 7:00–11:00",
+   "url": "https://www.komeda.co.jp/",
+   "img": "https://www.komeda.co.jp/img/cat_food.png",
+   "cap": "Komeda 官網"
+  },
+  "backup": {
+   "name": "前一晚買好、房間吃",
+   "food": "優格、香蕉、三明治；Doutor 也可以",
+   "q": "ドトール 上野",
+   "parking": "",
+   "url": "https://www.doutor.co.jp/dcs/",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "Skyliner 是 09:20 或 09:40，外食要抓 08:45 前吃完。"
+ },
+ {
+  "day": 6,
+  "slot": "午餐",
+  "time": "10:30 報到後・成田 T2",
+  "main": {
+   "name": "T2 4 樓 元祖寿司（通關前）",
+   "food": "迴轉壽司；寶寶選玉子等全熟品項，不給生魚。同樓層另有「寿司 魚がし日本一」",
+   "q": "元祖寿司 成田空港第2ターミナル店",
+   "parking": "通關前",
+   "url": "https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t0004h/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "先通關，登機門附近輕食",
+   "food": "豬排三明治、熱湯、點心",
+   "q": "成田空港 第2ターミナル 出発",
+   "parking": "",
+   "url": "",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "13:00 起飛，登機約從 12:30 前開始，11:30 才坐下吃很趕；安檢人多就直接用備案。（原本想吃的寿司田查不到目前是否營業。）"
+ }
+],
  "spots": [
   {
    "name": "河口淺間神社 遙拜所（天空鳥居）",
@@ -1251,9 +1637,66 @@ const DATA = {
    "note": ""
   },
   {
+   "name": "富士山ぷりん",
+   "jp": "富士山ぷりん",
+   "tag": "food",
+   "area": "山梨・河口湖駅旁",
+   "hours": "11:00–18:00（賣完即關），週四公休（2023 年資料）",
+   "babyScore": "外帶、順路 ★★★★☆",
+   "desc": "河口湖駅步行 5 分的外帶布丁專賣店，富士山造型、奶香濃。只買布丁。",
+   "parking": "店前約 4 格",
+   "mapQuery": "富士山ぷりん 河口湖",
+   "photos": [],
+   "note": ""
+  },
+  {
+   "name": "Rostery Cafe 僕の珈琲",
+   "jp": "僕の珈琲",
+   "tag": "food",
+   "area": "山梨・河口湖（小立）",
+   "hours": "11:00–19:00，週一週二公休（資料不一，出發前確認）",
+   "babyScore": "雨天備案・大人用 ★★★☆☆",
+   "desc": "住宅區老屋咖啡廳，可選豆、炭火烘豆與手沖體驗。",
+   "parking": "約 14 格",
+   "mapQuery": "僕の珈琲 河口湖 小立",
+   "photos": [],
+   "note": ""
+  },
+  {
+   "name": "山中湖 明神山全景台",
+   "jp": "パノラマ台",
+   "tag": "yamanakako",
+   "area": "山梨・山中湖",
+   "hours": "冬季路況與通行出發前查證",
+   "babyScore": "下車即看・路邊要抱好 ★★★★☆",
+   "desc": "免爬山，從縣道 730 號旁俯瞰整座山中湖與冠雪富士山。",
+   "parking": "路邊觀景停車格，車位有限，注意往來車輛",
+   "mapQuery": "山中湖 パノラマ台",
+   "photos": [
+    "panorama-0",
+    "panorama-1"
+   ],
+   "note": ""
+  },
+  {
+   "name": "山中湖 平野之濱",
+   "jp": "山中湖 平野の浜",
+   "tag": "yamanakako",
+   "area": "山梨・山中湖",
+   "hours": "出發前請查證",
+   "babyScore": "砂礫地用背巾 ★★★☆☆",
+   "desc": "湖東端開闊砂礫岸，水淺、常有天鵝，隔湖看富士山。",
+   "parking": "停車位置與是否收費出發前查證",
+   "mapQuery": "山中湖 平野の浜",
+   "photos": [
+    "hirano-0"
+   ],
+   "note": "攝於山中湖平野一帶，未確認是平野之濱本身"
+  },
+  {
    "name": "山中湖 白鳥之濱（順光天鵝與夕照）",
    "jp": "山中湖 白鳥浜・長池親水公園",
-   "tag": "yamanashi",
+   "tag": "yamanakako",
    "area": "山梨・山中湖",
    "hours": "全天（14:30–16:30 下午完全順光）",
    "babyScore": "推車木棧道 ★★★★★",
@@ -1641,6 +2084,9 @@ const DATA = {
    "artist": "Filler",
    "license": "CC BY-SA 3.0"
   },
+  "panorama-0": {"title": "Mount Fuji from panoramadai.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_panoramadai.jpg", "artist": "Alpsdake", "license": "CC BY-SA 3.0"},
+ "panorama-1": {"title": "Mount Fuji and Lake Yamanaka - panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Lake_Yamanaka_-_panoramio.jpg", "artist": "Алексей Чикишев", "license": "CC BY 3.0"},
+ "hirano-0": {"title": "Hirano, Yamanakako, Minamitsuru District, Yamanashi Prefecture 401-0502, Japan - panoramio (78).jpg", "page": "https://commons.wikimedia.org/wiki/File:Hirano,_Yamanakako,_Minamitsuru_District,_Yamanashi_Prefecture_401-0502,_Japan_-_panoramio_(78).jpg", "artist": "Алексей Чикишев", "license": "CC BY 3.0"},
   "yamanaka-0": {
    "title": "Mount Fuji from Lake Yamanaka 1994-12-10.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka_1994-12-10.jpg",
@@ -1975,11 +2421,11 @@ function renderNow() {
 }
 
 /* ---- 行程：背景照片與時間軸隨捲動前進 ---- */
-const ICONS = { 'd1-n2': '🚌', 'd1-n4': '♨️', 'd2-n6': '🎆', 'd5-n1': '🌉', 'd6-n1': '🧳' };
+const ICONS = { 'd1-n2': '🚌', 'd1-n3a': '🍮', 'd1-n4': '♨️', 'd2-n4a': '☕', 'd2-n6': '🎆', 'd5-n1': '🌉', 'd6-n1': '🧳' };
 function buildSchedule() {
   $('#steps').innerHTML = DATA.days.map(d => `
     <div class="step daystart" data-day="${d.day}" data-photos="${d.cover}">
-      <div class="words"><div class="when">${d.date}</div><h2>Day ${d.day}</h2><p class="lead">${d.theme}</p><p>🏨 ${d.base}</p></div>
+      <div class="words"><div class="when">${d.date}</div><h2>Day ${d.day}</h2><p class="lead">${d.theme}</p><p>🏨 ${d.base}</p><p><a class="btn" href="#meal-d${d.day}">🍽️ 這天吃什麼</a></p></div>
     </div>` + d.nodes.map(n => `
     <div class="step" id="${n.id}" data-day="${d.day}" data-photos="${n.photos.join(',')}" data-note="${n.note}" data-icon="${ICONS[n.id] || '🗻'}" style="--n:${n.photos.length}">
       <div class="words">
@@ -2035,7 +2481,7 @@ function onScroll() {
   const box = $('#schedule').getBoundingClientRect();
   $('#rail').classList.toggle('show', box.top < probe && box.bottom > innerHeight * 0.85);
 
-  const current = ['schedule', 'spots', 'stays', 'transport', 'list'].filter(id => $('#' + id).getBoundingClientRect().top <= probe).at(-1);
+  const current = ['schedule', 'meals', 'spots', 'stays', 'transport', 'list'].filter(id => $('#' + id).getBoundingClientRect().top <= probe).at(-1);
   $$('nav a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + current));
 
   const steps = $$('#steps .step');
@@ -2079,11 +2525,25 @@ function requestScroll() {
   requestAnimationFrame(() => { ticking = false; onScroll(); });
 }
 
+function renderMeals() {
+  const one = (label, m) => `<article class="card">
+    ${m.img ? `<figure class="shopfig"><img class="photo" src="${m.img}" alt="${m.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"><figcaption>照片：${m.cap}</figcaption></figure>` : ''}
+    <span class="tag">${label}</span><h3>${m.name}</h3>
+    <p><strong>推薦</strong>：${m.food}</p>${m.parking ? `<p>🅿️ ${m.parking}</p>` : ''}
+    <p class="links"><a class="btn" href="${mapUrl(m.q)}" target="_blank" rel="noopener">🗺️ 導航</a>${m.url ? ` <a class="btn ghost" href="${m.url}" target="_blank" rel="noopener">📷 店家頁面 ↗</a>` : ''}</p>
+  </article>`;
+  $('#mealList').innerHTML = DATA.days.map(d => `<div id="meal-d${d.day}" class="mealday"><h3>Day ${d.day}・${d.date}</h3>${DATA.meals.filter(x => x.day === d.day).map(x => `
+    <h4>${x.slot}｜${x.time}</h4>
+    ${x.warn ? `<div class="warn">⚠️ ${x.warn}</div>` : ''}
+    <div class="grid">${one('主選', x.main)}${one('備案', x.backup)}</div>`).join('')}</div>`).join('');
+}
+renderMeals();
+
 function renderSpots(filter) {
-  const filters = [['all', '全部'], ['yamanashi', '山梨'], ['shizuoka', '靜岡'], ['food', '美食'], ['ueno', '上野']];
+  const filters = [['all', '全部'], ['yamanashi', '山梨'], ['yamanakako', '🦢 山中湖畔'], ['shizuoka', '靜岡'], ['food', '美食'], ['ueno', '上野']];
   $('#filters').innerHTML = filters.map(([k, label]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${label}</button>`).join('');
   $$('#filters .chip').forEach(b => b.onclick = () => renderSpots(b.dataset.f));
-  $('#spotGrid').innerHTML = DATA.spots.filter(s => filter === 'all' || s.tag === filter).map(s => `
+  $('#spotGrid').innerHTML = DATA.spots.filter(s => filter === 'all' || s.tag === filter || (filter === 'yamanashi' && s.tag === 'yamanakako')).map(s => `
     <article class="card">
       ${strip(s.photos, s.name, s.note)}
       <span class="tag">${s.area}</span><h3>${s.name}</h3>
