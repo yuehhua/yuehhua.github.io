@@ -172,7 +172,7 @@ a.nophoto{flex-direction:column;text-decoration:none;font-weight:700;color:var(-
       <ul>
         <li><strong>12/22 訂票</strong>：東京站 → 河口湖 14:15 高速巴士，<strong>建議連寶寶座位一起訂</strong>。<a class="link" href="https://www.fujikyu-travel.co.jp/free5/bus.html" target="_blank" rel="noopener">預約頁 ↗</a>・<a href="#transport">看去程安排</a>・<a href="#wayfinding">看圖認路</a></li>
         <li><strong>租車</strong>：公司未定，取車時間 1/22 16:30。<a href="#rental">比較三家</a></li>
-        <li><strong>飯店</strong>：約 17:15 入住，向<a class="link" href="https://www.mifujien.co.jp/" target="_blank" rel="noopener">美富士園 ↗</a>確認晚餐最晚時間。</li>
+        <li><strong>飯店</strong>：約 17:15 入住，<a class="link" href="https://www.mifujien.co.jp/" target="_blank" rel="noopener">美富士園 ↗</a>的住宿附早晚餐：官網寫晚餐 18:00–19:00 入席、早餐 7:30–8:30，要外食先告知飯店取消。</li>
         <li><strong>冬花火</strong>（原排 1/23）：<a class="link" href="https://fujisan.ne.jp/news/6173/" target="_blank" rel="noopener">查公告 ↗</a>是否舉行。<br><a href="#links">全部重要連結</a></li>
       </ul>
     </div>
@@ -189,6 +189,9 @@ a.nophoto{flex-direction:column;text-decoration:none;font-weight:700;color:var(-
     <h2>三餐</h2>
     <p style="color:var(--sub)">每餐一個主選、一個備案。店家照片直接從店家官網或其ぐるなび頁面載入，離線時不會顯示。營業時間查自網路（2026-12-16），出發前再確認。</p>
     <div id="mealList"></div>
+    <h3 id="supplies" style="margin-top:28px">回程順路補給（水果、優格、寶寶點心）</h3>
+    <p style="color:var(--sub)">營業時間與地址取自網路搜尋（2026-12-19），不是實地確認。哪一家順路要看你當天從哪裡回飯店，用導航看最近的。</p>
+    <div class="grid" id="supplyList"></div>
   </section>
 
   <section id="spots" class="wrap">
@@ -566,8 +569,8 @@ const DATA = {
      "title": "入住 Hotel 美冨士園・溫泉",
      "jpTitle": "ホテル美冨士園（河口湖畔）",
      "shortDesc": "連住三晚的北麓基地",
-     "bestTime": "約 17:15 入住（晚餐時段請先向飯店確認）",
-     "story": "取車後開車約 10 分鐘到河口湖東岸的 Hotel 美冨士園。抵達時天色已暗，先安頓寶寶、泡溫泉，湖景留到隔天早上。晚餐見「三餐」Day 1（訂房若含晚餐就在飯店吃）。",
+     "bestTime": "約 17:15 入住；晚餐 18:00–19:00 入席（官網寫法）",
+     "story": "取車後開車約 10 分鐘到河口湖東岸的 Hotel 美冨士園。抵達時天色已暗，先安頓寶寶、泡溫泉，湖景留到隔天早上。晚餐在飯店吃（住宿附餐），見「三餐」Day 1。",
      "babyTip": "一月入夜後氣溫約 0°C 上下，下車前先幫寶寶穿好保暖衣物。",
      "parking": "飯店附設免費平面停車場（車位充足，可直接停在門口附近卸行李）。",
      "mapQuery": "Hotel Mifujien Kawaguchiko",
@@ -596,18 +599,18 @@ const DATA = {
    "nodes": [
     {
      "id": "d2-n1",
-     "time": "07:45",
+     "time": "08:15",
      "category": "絕景攝影",
      "title": "河口淺間神社 遙拜所（天空之鳥居）",
      "jpTitle": "河口浅間神社 遥拝所（天空の鳥居）",
      "shortDesc": "早起搶拍無排隊空景，鳥居與冠雪富士山同框",
-     "bestTime": "07:45 – 08:45（早晨順光且完全免排隊）",
-     "story": "位於半山腰的絕景神社遙拜所，鳥居正對著宏偉的富士山，是 IG 爆紅的經典構圖點。平常 10 點過後往往需排隊半小時以上，趁一早 7 點多抵達，能從容為全家拍出無人干擾的紀念照。",
+     "bestTime": "08:15 – 09:00（早晨順光且完全免排隊）",
+     "story": "位於半山腰的絕景神社遙拜所，鳥居正對著宏偉的富士山，是 IG 爆紅的經典構圖點。平常 10 點過後往往需排隊半小時以上，趁一早 8 點多抵達，能從容為全家拍出無人干擾的紀念照。",
      "babyTip": "遙拜所專用停車場上去還有一小段斜坡碎石路，強烈建議用「雙肩背巾」抱寶寶走上去，比推嬰兒車省力安全許多。",
      "parking": "自駕可直接開上「遥拝所専用駐車場」（免費但車位有限，早到最好停）。",
      "mapQuery": "Tenku no Torii Kawaguchi Asama Shrine",
-     "warn": "非官方來源稱開放 9:00–16:00、協力金 100 圓（現金）、鳥居旁車位約 5 格。07:45 比這個資料寫的開放時間早很多，到了可能進不去；先向神社確認可不可以早到。不行的話，這站要挪到 9:00 之後，後面順延。",
-     "sort": "07:45",
+     "warn": "非官方來源稱開放 9:00–16:00、協力金 100 圓（現金）、鳥居旁車位約 5 格。飯店早餐 7:30–8:30，所以 07:30 吃完、約 08:15 到。這比資料寫的開放時間 9:00 早，到了可能進不去；先向神社確認，不行的話，這站要挪到 9:00 之後，後面順延。",
+     "sort": "08:15",
      "links": [
       [
        "神社官網",
@@ -906,7 +909,7 @@ const DATA = {
      "jpTitle": "西湖 根場浜",
      "shortDesc": "08:30 從美富士園出發，先到西湖北岸拍富士山",
      "bestTime": "08:50 – 09:05",
-     "story": "從河口湖開車約 20 分鐘。湖岸可以直接看到富士山，拍完就走。",
+     "story": "07:30 在飯店吃完早餐，08:30 出發，從河口湖開車約 20 分鐘。湖岸可以直接看到富士山，拍完就走。",
      "babyTip": "湖岸是砂礫灘，只拍 10–15 分鐘的話，輪流下車或用背巾抱寶寶，不用搬推車。早上冷，先把寶寶包好再開車門。",
      "parking": "湖岸可開車進去，但資料提醒車身低的車可能在斜坡刮底；停車位數量沒查到。",
      "warn": "西湖、精進湖不在去本栖湖的路上（精進湖走國道 358 號，西湖走縣道 710 號），兩站加起來比直接去本栖湖多開約 20 分鐘。覺得趕就只留精進湖。",
@@ -1324,26 +1327,50 @@ const DATA = {
  {
   "day": 1,
   "slot": "晚餐",
-  "time": "約 18:00・河口湖船津",
+  "time": "18:00–19:00 入席・飯店",
   "main": {
-   "name": "Ogino 河口湖店 → 美富士園房間吃",
-   "food": "握壽司、烤雞串、山梨草莓、鮮奶、熟食。經過一整天移動，直接回房休息最輕鬆（訂房若含晚餐就在飯店吃）",
-   "q": "オギノ 河口湖店",
-   "parking": "大型免費停車場",
-   "url": "https://www.ogino.co.jp/",
+   "name": "Hotel 美冨士園 晚餐（住宿附餐）",
+   "food": "和食，不是自助。官網寫 18:00–19:00，要在 19:00 前入席（餐廳「すいれん」）；有寶寶要用的餐具、食物請先跟飯店說",
+   "q": "Hotel Mifujien Kawaguchiko",
+   "parking": "在飯店內",
+   "url": "https://www.mifujien.co.jp/cuisine/",
    "img": "",
    "cap": ""
   },
   "backup": {
-   "name": "ほうとう不動 東恋路店",
-   "food": "想吃熱的就去：不動餺飥，麵和南瓜剪碎、放涼再給寶寶。白色雲朵造型建築，座位多",
-   "q": "ほうとう不動 東恋路店",
-   "parking": "約 70–100 格停車場；多數資料寫 11:00–20:00，平日傍晚先打 0555-72-8511 確認幾點關門",
-   "url": "https://www.porta-y.jp/gourmet/65951",
+   "name": "Ogino 河口湖店 → 房間吃",
+   "food": "不想在餐廳吃或寶寶太累：買握壽司、烤雞串、山梨草莓、鮮奶回房。要先告知飯店取消晚餐",
+   "q": "オギノ 河口湖店",
+   "parking": "大型免費停車場；食品館 9:00–21:00",
+   "url": "https://www.ogino.co.jp/spotsearch/826",
    "img": "",
    "cap": ""
   },
-  "warn": "先向美富士園確認訂房是否含晚餐、最晚幾點開飯。Day 2 午餐是不動餺飥，所以 Day 1 晚餐主選不排餺飥，想吃熱的才去備案。"
+  "warn": "你的訂房已附晚餐。17:15 入住來得及；要外食請事先告知飯店取消，不然會白付。"
+ },
+ {
+  "day": 2,
+  "slot": "早餐",
+  "time": "07:30 開始・飯店",
+  "main": {
+   "name": "Hotel 美冨士園 早餐（住宿附餐）",
+   "food": "和食定食。官網寫 7:30–8:30（部分方案到 9:00）",
+   "q": "Hotel Mifujien Kawaguchiko",
+   "parking": "在飯店內",
+   "url": "https://www.mifujien.co.jp/cuisine/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "7-Eleven 河口湖駅前店",
+   "food": "24 小時；買飯糰、優格、香蕉、鮮奶，想早出發時用",
+   "q": "セブンイレブン 河口湖駅前店 山梨県南都留郡富士河口湖町船津3635-1",
+   "parking": "",
+   "url": "https://map.omni7.jp/7andimap/spot/detail?code=0000070103",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "早餐 7:30 開始，所以天空鳥居改成約 08:15 到。"
  },
  {
   "day": 2,
@@ -1372,9 +1399,18 @@ const DATA = {
  {
   "day": 2,
   "slot": "晚餐",
-  "time": "17:30・20:00 花火前",
+  "time": "18:00–19:00 入席・花火前",
   "main": {
-   "name": "YAKINIKU 竜ヶ丘",
+   "name": "Hotel 美冨士園 晚餐（住宿附餐）",
+   "food": "和食，不是自助。官網寫 18:00–19:00，要在 19:00 前入席（餐廳「すいれん」）；有寶寶要用的餐具、食物請先跟飯店說",
+   "q": "Hotel Mifujien Kawaguchiko",
+   "parking": "在飯店內",
+   "url": "https://www.mifujien.co.jp/cuisine/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
+   "name": "YAKINIKU 竜ヶ丘（外食備案）",
    "food": "甲州牛、和牛五花、牛舌、海帶蛋花湯；給寶寶的肉要全熟剪碎，生熟分開夾",
    "q": "YAKINIKU竜ヶ丘",
    "parking": "免費停車場（共用）",
@@ -1382,16 +1418,31 @@ const DATA = {
    "img": "https://rimage.gnst.jp/rest/img/85av06ht0000/s_0n5j.jpg",
    "cap": "ぐるなび店家頁"
   },
-  "backup": {
-   "name": "Ogino 河口湖店",
-   "food": "握壽司、烤雞串、山梨草莓、鮮奶，回房配湖景",
-   "q": "オギノ 河口湖店",
-   "parking": "大型免費停車場",
-   "url": "https://www.ogino.co.jp/",
+  "warn": "晚餐已附在住宿。要去竜ヶ丘外食，要事先告知飯店取消。20:00 花火可以在飯店附近看。"
+ },
+ {
+  "day": 3,
+  "slot": "早餐",
+  "time": "07:30 開始・飯店",
+  "main": {
+   "name": "Hotel 美冨士園 早餐（住宿附餐）",
+   "food": "和食定食。官網寫 7:30–8:30（部分方案到 9:00）",
+   "q": "Hotel Mifujien Kawaguchiko",
+   "parking": "在飯店內",
+   "url": "https://www.mifujien.co.jp/cuisine/",
    "img": "",
    "cap": ""
   },
-  "warn": ""
+  "backup": {
+   "name": "7-Eleven 河口湖駅前店",
+   "food": "24 小時；買飯糰、優格、香蕉、鮮奶，想早出發時用",
+   "q": "セブンイレブン 河口湖駅前店 山梨県南都留郡富士河口湖町船津3635-1",
+   "parking": "",
+   "url": "https://map.omni7.jp/7andimap/spot/detail?code=0000070103",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "07:30 吃，約 08:10 出發去忍野八海（08:30 到）。"
  },
  {
   "day": 3,
@@ -1420,26 +1471,50 @@ const DATA = {
  {
   "day": 3,
   "slot": "晚餐",
-  "time": "18:00・回河口湖",
+  "time": "18:00–19:00 入席・回河口湖",
   "main": {
+   "name": "Hotel 美冨士園 晚餐（住宿附餐）",
+   "food": "和食，不是自助。官網寫 18:00–19:00，要在 19:00 前入席（餐廳「すいれん」）；有寶寶要用的餐具、食物請先跟飯店說",
+   "q": "Hotel Mifujien Kawaguchiko",
+   "parking": "在飯店內",
+   "url": "https://www.mifujien.co.jp/cuisine/",
+   "img": "",
+   "cap": ""
+  },
+  "backup": {
    "name": "MaxValu 富士河口湖店",
-   "food": "熟食便當、關東煮、優格；早點回房整理退房行李",
+   "food": "外食備案：熟食便當、關東煮、優格；想吃熱的也可去 Gusto 河口湖店（有兒童餐）。要先告知飯店取消晚餐",
    "q": "マックスバリュ 富士河口湖店",
    "parking": "免費平面停車場，7:00–23:30",
    "url": "https://www.mv-tokai.co.jp/",
    "img": "",
    "cap": ""
   },
-  "backup": {
-   "name": "Gusto 河口湖店",
-   "food": "家庭餐廳，有兒童餐，想吃熱的可選",
-   "q": "ガスト 河口湖店",
-   "parking": "大型停車場",
-   "url": "https://www.skylark.co.jp/gusto/",
+  "warn": "晚餐已附在住宿；外食要事先告知飯店取消。"
+ },
+ {
+  "day": 4,
+  "slot": "早餐",
+  "time": "07:30 開始・飯店",
+  "main": {
+   "name": "Hotel 美冨士園 早餐（住宿附餐）",
+   "food": "和食定食。官網寫 7:30–8:30（部分方案到 9:00）",
+   "q": "Hotel Mifujien Kawaguchiko",
+   "parking": "在飯店內",
+   "url": "https://www.mifujien.co.jp/cuisine/",
    "img": "",
    "cap": ""
   },
-  "warn": ""
+  "backup": {
+   "name": "7-Eleven 河口湖駅前店",
+   "food": "24 小時；買飯糰、優格、香蕉、鮮奶，想早出發時用",
+   "q": "セブンイレブン 河口湖駅前店 山梨県南都留郡富士河口湖町船津3635-1",
+   "parking": "",
+   "url": "https://map.omni7.jp/7andimap/spot/detail?code=0000070103",
+   "img": "",
+   "cap": ""
+  },
+  "warn": "07:30 吃完，08:30 退房出發去西湖。"
  },
  {
   "day": 4,
@@ -1584,6 +1659,85 @@ const DATA = {
    "cap": ""
   },
   "warn": "13:00 起飛，登機約從 12:30 前開始，11:30 才坐下吃很趕；安檢人多就直接用備案。（原本想吃的寿司田查不到目前是否營業。）"
+ }
+],
+ "supplies": [
+ {
+  "name": "Ogino 河口湖店",
+  "kind": "大型超市",
+  "hours": "食品館 9:00–21:00（休息日看官網「今月の定休日」）",
+  "addr": "河口湖町船津 545-3",
+  "parking": "免費，約 150 台",
+  "note": "水果、小包裝優格、熟食最齊。船津市區，靠近河口湖駅。",
+  "q": "オギノ 河口湖店 山梨県南都留郡富士河口湖町船津545-3",
+  "url": "https://www.ogino.co.jp/spotsearch/826",
+  "ulabel": "官網店頁"
+ },
+ {
+  "name": "MaxValu 富士河口湖店",
+  "kind": "大型超市",
+  "hours": "7:00–23:30（資料寫年中無休）",
+  "addr": "河口湖町小立",
+  "parking": "免費平面停車場",
+  "note": "營業到很晚，晚歸時買牛奶、優格。",
+  "q": "マックスバリュ 富士河口湖店",
+  "url": "https://www.mv-tokai.co.jp/store/%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA/",
+  "ulabel": "官網店頁"
+ },
+ {
+  "name": "7-Eleven 河口湖駅前店",
+  "kind": "便利商店",
+  "hours": "24 小時",
+  "addr": "河口湖町船津 3635-1",
+  "parking": "停車位未查",
+  "note": "Day 1 取車後最順路。",
+  "q": "セブンイレブン 河口湖駅前店 山梨県南都留郡富士河口湖町船津3635-1",
+  "url": "https://map.omni7.jp/7andimap/spot/detail?code=0000070103",
+  "ulabel": "7-Eleven 店頁"
+ },
+ {
+  "name": "7-Eleven 河口湖美術館通り店",
+  "kind": "便利商店",
+  "hours": "24 小時（資料）",
+  "addr": "河口湖町河口 2801-1",
+  "parking": "停車位未查",
+  "note": "河口湖北岸。離音樂與森林美術館多近沒查，Day 2 下午請看地圖。",
+  "q": "セブンイレブン 河口湖美術館通り店 山梨県南都留郡富士河口湖町河口2801-1",
+  "url": "",
+  "ulabel": ""
+ },
+ {
+  "name": "7-Eleven 河口湖東恋路店",
+  "kind": "便利商店",
+  "hours": "24 小時（資料）",
+  "addr": "河口湖町小立 3894-5",
+  "parking": "停車位未查",
+  "note": "小立，靠近東恋路的不動與 MaxValu。",
+  "q": "セブンイレブン 河口湖東恋路店 山梨県南都留郡富士河口湖町小立3894-5",
+  "url": "",
+  "ulabel": ""
+ },
+ {
+  "name": "7-Eleven 河口湖駅東店",
+  "kind": "便利商店",
+  "hours": "24 小時（資料）",
+  "addr": "河口湖駅東側（地址沒查到）",
+  "parking": "停車位未查",
+  "note": "駅前店客滿時的替代。",
+  "q": "セブンイレブン 河口湖駅東店",
+  "url": "https://tabelog.com/en/yamanashi/A1903/A190303/19009871/",
+  "ulabel": "Tabelog"
+ },
+ {
+  "name": "7-Eleven 河口湖インター東店",
+  "kind": "便利商店",
+  "hours": "24 小時（資料）",
+  "addr": "富士吉田市新西原 4-11-19",
+  "parking": "停車位未查",
+  "note": "從富士吉田、忍野、山中湖方向開回河口湖時。",
+  "q": "セブンイレブン 河口湖インター東店 山梨県富士吉田市新西原4-11-19",
+  "url": "",
+  "ulabel": ""
  }
 ],
  "spots": [
@@ -2672,6 +2826,9 @@ function renderMeals() {
     ${x.warn ? `<div class="warn">⚠️ ${x.warn}</div>` : ''}
     <div class="grid">${one('主選', x.main)}${one('備案', x.backup)}</div>`).join('')}</div>`).join('');
 }
+$('#supplyList').innerHTML = DATA.supplies.map(x => `<article class="card"><span class="tag">${x.kind}</span><h3>${x.name}</h3>
+    <p>🕒 ${x.hours}</p><p>📍 ${x.addr}</p><p>🅿️ ${x.parking}</p><p>${x.note}</p>
+    <p class="links"><a class="btn" href="${mapUrl(x.q)}" target="_blank" rel="noopener">🗺️ 導航</a>${x.url ? ` <a class="btn ghost" href="${x.url}" target="_blank" rel="noopener">${x.ulabel} ↗</a>` : ''}</p></article>`).join('');
 renderMeals();
 
 function renderSpots(filter) {
